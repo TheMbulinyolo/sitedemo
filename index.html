@@ -4,35 +4,116 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <title>Boutique Glassmorphism</title>
+  <title>Emilie Shop & Jewellery</title>
   <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
+    :root {
+      --gold-1: rgba(212, 175, 55, 0.22);
+      --gold-2: rgba(255, 215, 140, 0.18);
+      --gold-3: #c79a2b;
+      --gold-4: #a87910;
+      --text-dark: #3f2f17;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(255, 230, 180, 0.45), transparent 30%),
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 25%),
+        linear-gradient(135deg, #fffaf2 0%, #fffdf8 45%, #f8efe1 100%);
+      color: var(--text-dark);
+    }
+
     .glass {
-      background: rgba(255, 255, 255, 0.22);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.52),
+        rgba(255, 248, 235, 0.34)
+      );
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow:
+        0 8px 32px rgba(168, 121, 16, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .glass-strong {
-      background: rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 10px 35px rgba(31, 38, 135, 0.15);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.68),
+        rgba(255, 247, 230, 0.52)
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow:
+        0 10px 35px rgba(168, 121, 16, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .gold-text {
+      color: var(--gold-4);
+    }
+
+    .gold-chip {
+      background: linear-gradient(135deg, rgba(255, 244, 214, 0.95), rgba(255, 231, 170, 0.65));
+      color: #8c6812;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e8c76a, #c79a2b);
+      color: white;
+      box-shadow: 0 10px 24px rgba(199, 154, 43, 0.25);
+    }
+
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #edcf7a, #b88717);
+    }
+
+    .wa-btn {
+      background: linear-gradient(135deg, #25d366, #128c4a);
+      color: white;
+      box-shadow: 0 10px 24px rgba(18, 140, 74, 0.22);
+    }
+
+    .wa-btn:hover {
+      background: linear-gradient(135deg, #2be06f, #0f7a41);
+    }
+
+    .modal-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(199, 154, 43, 0.35);
+      border-radius: 999px;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+      touch-action: none;
     }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-sky-100 via-white to-blue-100 text-slate-800">
+
+<body class="min-h-screen text-slate-800">
 
   <!-- Header -->
   <header class="sticky top-0 z-30 px-4 md:px-8 pt-4">
     <div class="glass rounded-3xl max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Emilie shop & Jewellery</h1>
-        <p class="text-sm md:text-base text-slate-600 mt-1">
-          Des articles simples, beaux et faciles à commander
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight gold-text">Emilie Shop & Jewellery</h1>
+        <p class="text-sm md:text-base text-[#6e5730] mt-1">
+          Des articles élégants, raffinés et faciles à commander
         </p>
       </div>
 
@@ -41,7 +122,7 @@
           id="searchInput"
           type="text"
           placeholder="Rechercher un article..."
-          class="w-full rounded-2xl border border-white/40 bg-white/40 px-4 py-3 outline-none focus:ring-2 focus:ring-sky-300 text-slate-700 placeholder:text-slate-500"
+          class="w-full rounded-2xl border border-[#e8d3a4] bg-white/50 px-4 py-3 outline-none focus:ring-2 focus:ring-[#d4af37] text-[#5c4421] placeholder:text-[#8d7447]"
         />
       </div>
     </div>
@@ -51,13 +132,12 @@
   <section class="px-4 md:px-8 mt-6">
     <div class="glass rounded-[2rem] max-w-7xl mx-auto p-8 md:p-12">
       <div class="max-w-2xl">
-        <span class="inline-block px-4 py-2 rounded-full bg-white/50 text-sky-700 font-medium text-sm mb-4">
+        <span class="inline-block px-4 py-2 rounded-full gold-chip font-medium text-sm mb-4">
           Boutique en ligne
         </span>
-        <h2 class="text-3xl md:text-5xl font-bold leading-tight">
-          Découvrez nos meilleurs articles
+        <h2 class="text-3xl md:text-5xl font-bold leading-tight text-[#4d3817]">Découvrez nos meilleurs articles
         </h2>
-        <p class="mt-4 text-slate-600 text-base md:text-lg leading-relaxed">
+        <p class="mt-4 text-[#6e5730] text-base md:text-lg leading-relaxed">
           Parcourez nos produits, consultez les détails, puis commandez directement sur WhatsApp en un clic.
         </p>
       </div>
@@ -66,102 +146,118 @@
 
   <!-- Products -->
   <main class="px-4 md:px-8 py-8">
-    <div id="productsGrid" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Les cartes seront générées par JavaScript -->
-    </div>
+    <div id="productsGrid" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
   <!-- Modal -->
-  <div id="productModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center z-50 px-4">
-    <div class="glass-strong w-full max-w-3xl rounded-[2rem] p-6 md:p-8 relative">
-      <button
-        id="closeModal"
-        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/60 hover:bg-white text-slate-700 text-xl font-bold"
+  <div
+    id="productModal"
+    class="fixed inset-0 z-50 hidden bg-[#3c2a12]/35 backdrop-blur-sm px-4 py-4 sm:py-6"
+    aria-hidden="true"
+  >
+    <div class="w-full h-full flex items-center justify-center">
+      <div
+        class="glass-strong relative w-full max-w-md sm:max-w-2xl lg:max-w-3xl max-h-[88vh] rounded-[1.8rem] sm:rounded-[2rem] overflow-hidden"
       >
-        ×
-      </button>
+        <!-- Close -->
+        <button
+          id="closeModal"
+          type="button"
+          aria-label="Fermer"
+          class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-10 h-10 rounded-full bg-white/75 hover:bg-white text-[#8c6812] text-lg shadow-md transition"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
 
-      <div class="grid md:grid-cols-2 gap-6 items-start">
-        <img
-          id="modalImage"
-          src=""
-          alt="Produit"
-          class="w-full h-72 object-cover rounded-3xl"
-        />
+        <!-- Scrollable content -->
+        <div class="modal-scroll overflow-y-auto max-h-[88vh] p-4 sm:p-6 lg:p-7">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-start">
+            <img
+              id="modalImage"
+              src=""
+              alt="Produit"
+              class="w-full h-56 sm:h-72 md:h-[22rem] object-cover rounded-3xl"
+            />
 
-        <div>
-          <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-sm font-medium mb-3"></span>
-          <h3 id="modalName" class="text-2xl md:text-3xl font-bold"></h3>
-          <p id="modalPrice" class="text-2xl font-semibold text-sky-700 mt-3"></p>
-          <p id="modalDescription" class="text-slate-600 leading-relaxed mt-4"></p>
+            <div class="pr-0 md:pr-2">
+              <span
+                id="modalCategory"
+                class="inline-block px-3 py-1 rounded-full gold-chip text-sm font-medium mb-3"
+              ></span>
 
-          <div class="mt-6">
-            <h4 class="font-semibold mb-2">Détails</h4>
-            <ul id="modalDetails" class="space-y-2 text-slate-600"></ul>
+              <h3 id="modalName" class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#4d3817] leading-tight"></h3>
+
+              <p id="modalPrice" class="text-xl sm:text-2xl font-semibold gold-text mt-3"></p>
+
+              <p id="modalDescription" class="text-[#6e5730] leading-relaxed mt-4 text-sm sm:text-base"></p>
+
+              <div class="mt-5">
+                <h4 class="font-semibold mb-2 text-[#5b431e]">Détails</h4>
+                <ul id="modalDetails" class="space-y-2 text-[#6e5730]"></ul>
+              </div>
+
+              <a
+                id="whatsappOrderBtn"
+                href="#"
+                target="_blank"
+                class="inline-flex items-center justify-center gap-2 mt-6 sm:mt-8 w-full rounded-2xl wa-btn font-semibold px-5 py-3.5 sm:py-4 transition"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+                Commander sur WhatsApp
+              </a>
+            </div>
           </div>
-
-          <a
-            id="whatsappOrderBtn"
-            href="#"
-            target="_blank"
-            class="inline-flex items-center justify-center mt-8 w-full rounded-2xl bg-green-500 hover:bg-green-600 text-white font-semibold px-5 py-4 transition"
-          >
-            Commander sur WhatsApp</a>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Footer -->
   <footer class="px-4 md:px-8 pb-6">
     <div class="glass rounded-[2rem] max-w-7xl mx-auto px-6 py-10 mt-10">
-
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-
-        <!-- Logo + description -->
         <div>
-          <h3 class="text-xl font-bold mb-3">Luxious Shop et Jewellery</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
+          <h3 class="text-xl font-bold mb-3 gold-text">Emilie Shop & Jewellery</h3>
+          <p class="text-[#6e5730] text-sm leading-relaxed">
             Une boutique simple et moderne pour découvrir et commander vos produits facilement via WhatsApp.
           </p>
         </div>
 
-        <!-- Navigation -->
         <div>
-          <h4 class="font-semibold mb-3">Navigation</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
-            <li><a href="#" class="hover:text-sky-600 transition">Accueil</a></li>
-            <li><a href="#" class="hover:text-sky-600 transition">Produits</a></li>
-            <li><a href="#" class="hover:text-sky-600 transition">À propos</a></li>
-            <li><a href="#" class="hover:text-sky-600 transition">Contact</a></li>
+          <h4 class="font-semibold mb-3 text-[#5b431e]">Navigation</h4>
+          <ul class="space-y-2 text-sm text-[#6e5730]">
+            <li><a href="#" class="hover:text-[#b88717] transition">Accueil</a></li>
+            <li><a href="#" class="hover:text-[#b88717] transition">Produits</a></li>
+            <li><a href="#" class="hover:text-[#b88717] transition">À propos</a></li>
+            <li><a href="#" class="hover:text-[#b88717] transition">Contact</a></li>
           </ul>
         </div>
 
-        <!-- Contact -->
         <div>
-          <h4 class="font-semibold mb-3">Contact</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
+          <h4 class="font-semibold mb-3 text-[#5b431e]">Contact</h4>
+          <ul class="space-y-2 text-sm text-[#6e5730]">
             <li>Email : emilieshop@gmail.com</li>
-            <li>Téléphone : +243 899 220 537</li>
-            <li>Ville : Goma</li>
+            <li>Téléphone : +243 899 220 537</li><li>Ville : Goma</li>
           </ul>
         </div>
 
-        <!-- Réseaux sociaux -->
         <div>
-          <h4 class="font-semibold mb-3">Suivez-nous</h4>
+          <h4 class="font-semibold mb-3 text-[#5b431e]">Suivez-nous</h4>
           <div class="flex gap-3">
-            <a href="#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/50 hover:bg-white transition">
-              <i class="fab fa-whatsapp"></i>
+            <a
+              href="https://wa.me/243899220537"
+              target="_blank"
+              class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/50 hover:bg-white transition text-[#128c4a]"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
             </a>
           </div>
         </div>
-
       </div>
 
-      <!-- Bottom -->
-      <div class="border-t border-white/30 mt-10 pt-6 text-center text-sm text-slate-600">
+      <div class="border-t border-[#eadbb5] mt-10 pt-6 text-center text-sm text-[#6e5730]">
         © 2026 EmilieShop — Tous droits réservés
       </div>
-
     </div>
   </footer>
 

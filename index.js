@@ -1,4 +1,4 @@
-const whatsappNumber = "243000000000"; // Remplace par ton numéro WhatsApp
+const whatsappNumber = "243899220537";
 
     const products = [
       {
